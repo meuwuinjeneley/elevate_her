@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Sign Up - Elevate Her</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            padding: 20px;
+        }
+        .signup-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        .signup-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .signup-header h1 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .signup-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+        }
+        .success-message {
+            color: #27ae60;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="signup-header">
+            <h1>🌟 Elevate Her</h1>
+            <h2>Create Account</h2>
+            <p>Join our maternal health community</p>
+        </div>
+
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="fullName">👤 Full Name</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">📧 Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">🔒 Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a password (min 6 chars)" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">🔒 Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="location">📍 Location</label>
+                <input type="text" id="location" name="location" placeholder="City, State/Country" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pregnancyWeeks">🤰 Pregnancy Week</label>
+                <select id="pregnancyWeeks" name="pregnancyWeeks" required>
+                    <option value="">Select your pregnancy week</option>
+                    <option value="1">Week 1-4 (First Month)</option>
+                    <option value="4">Week 4-8 (Second Month)</option>
+                    <option value="8">Week 8-12 (Third Month)</option>
+                    <option value="12">Week 12-16 (Fourth Month)</option>
+                    <option value="16">Week 16-20 (Fifth Month)</option>
+                    <option value="20">Week 20-24 (Sixth Month)</option>
+                    <option value="24">Week 24-28 (Seventh Month)</option>
+                    <option value="28">Week 28-32 (Eighth Month)</option>
+                    <option value="32">Week 32-36 (Ninth Month)</option>
+                    <option value="36">Week 36-40 (Final Month)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="signup-btn">Create Account</button>
+        </form>
+
+        <div class="error-message" id="errorMessage"></div>
+        <div class="success-message" id="successMessage"></div>
+
+        <div class="login-link">
+            Already have an account? <a href="login.html">Login here</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const location = document.getElementById('location').value;
+            const pregnancyWeeks = document.getElementById('pregnancyWeeks').value;
+            
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            
+            if (password.length < 6) {
+                errorMessage.textContent = 'Password must be at least 6 characters long';
+                errorMessage.style.display = 'block';
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                errorMessage.textContent = 'Passwords do not match';
+                errorMessage.style.display = 'block';
+                return;
+            }
+            
+            if (!location) {
+                errorMessage.textContent = 'Please enter your location';
+                errorMessage.style.display = 'block';
+                return;
+            }
+            
+            if (!pregnancyWeeks) {
+                errorMessage.textContent = 'Please select your pregnancy week';
+                errorMessage.style.display = 'block';
+                return;
+            }
+            
+            const weeks = parseInt(pregnancyWeeks);
+            const trimester = weeks <= 12 ? 1 : weeks <= 28 ? 2 : 3;
+            const months = Math.floor(weeks / 4);
+            
+            const userSession = {
+                email: email,
+                name: fullName,
+                role: 'mother',
+                location: location,
+                loginTime: new Date().toISOString(),
+                pregnancy: {
+                    weeks: weeks,
+                    days: weeks * 7,
+                    months: months,
+                    trimester: trimester
+                },
+                isAuthenticated: true,
+                isNewUser: true
+            };
+            
+            localStorage.setItem('currentUser', JSON.stringify(userSession));
+            localStorage.setItem('isLoggedIn', 'true');
+            
+            successMessage.textContent = 'Account created successfully! Redirecting to dashboard...';
+            successMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                window.location.replace('index.html');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

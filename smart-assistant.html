@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Smart Assistant - Elevate Her</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .assistant-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 30px;
+        }
+        .assistant-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .assistant-header h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        .voice-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+        }
+        .voice-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px 10px;
+        }
+        .voice-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .voice-btn.listening {
+            background: #e74c3c;
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .voice-status {
+            margin-top: 20px;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .chat-section {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        .message.user {
+            justify-content: flex-end;
+        }
+        .message.ai {
+            justify-content: flex-start;
+        }
+        .message-bubble {
+            max-width: 70%;
+            padding: 15px 20px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .message.ai .message-bubble {
+            background: white;
+            color: #333;
+            border: 1px solid #e9ecef;
+            border-radius: 18px 18px 18px 4px;
+        }
+        .message.user .message-bubble {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 18px 18px 4px 18px;
+        }
+        .message-time {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+        .chat-input {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e9ecef;
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+        .chat-input-field {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .chat-input-field:focus {
+            border-color: #667eea;
+        }
+        .send-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        .send-btn:hover {
+            transform: translateY(-2px);
+        }
+        .quick-actions {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        .quick-actions h3 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .action-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .action-card:hover {
+            transform: translateY(-3px);
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        .action-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .action-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .action-description {
+            font-size: 12px;
+            color: #666;
+        }
+        .insights-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .insights-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .insight-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+        .insight-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .insight-content {
+            color: #666;
+            line-height: 1.5;
+        }
+        .insight-time {
+            font-size: 12px;
+            color: #999;
+            margin-top: 10px;
+        }
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .back-btn:hover {
+            background: #5a6268;
+        }
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .typing-indicator.show {
+            display: flex;
+        }
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #667eea;
+            animation: typing 1.4s infinite;
+        }
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="assistant-container">
+        <a href="index.html" class="back-btn">← Back to Dashboard</a>
+        
+        <div class="assistant-header">
+            <h1>🎤 Smart Assistant</h1>
+            <p>AI-powered voice guidance and personalized consultations for your maternal health journey</p>
+        </div>
+
+        <!-- Voice Assistant Section -->
+        <div class="voice-section">
+            <h2>🎤 Voice Assistant</h2>
+            <p>Get instant verbal guidance and support</p>
+            
+            <button id="voice-btn" onclick="toggleVoiceAssistant()" class="voice-btn">
+                <span id="voice-btn-text">🎤 Start Voice Assistant</span>
+            </button>
+            
+            <button onclick="playTip()" class="voice-btn" style="background: rgba(255,255,255,0.2);">
+                🔊 Play Random Tip
+            </button>
+            
+            <div id="voice-status" class="voice-status">
+                Click to start voice interaction
+            </div>
+        </div>
+
+        <!-- AI Chat Section -->
+        <div class="chat-section">
+            <div class="chat-header">
+                🤖 AI Maternal Health Consultant
+            </div>
+            
+            <div id="chat-messages" class="chat-messages">
+                <div class="message ai">
+                    <div class="message-bubble">
+                        Hello! 👋 I'm your AI maternal health assistant. I'm here to provide personalized guidance, answer your questions, and support you throughout your pregnancy journey. How can I help you today?
+                        <div class="message-time">Just now</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="typing-indicator" id="typing-indicator">
+                <div class="message-bubble">
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <div class="input-group">
+                    <input type="text" id="chat-input" class="chat-input-field" placeholder="Ask me anything about your pregnancy..." onkeypress="handleChatInput(event)">
+                    <button onclick="sendMessage()" class="send-btn">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h3>⚡ Quick Actions</h3>
+            <div class="action-grid">
+                <div class="action-card" onclick="askQuestion('nutrition')">
+                    <div class="action-icon">🥗</div>
+                    <div class="action-title">Nutrition Advice</div>
+                    <div class="action-description">Get personalized nutrition tips</div>
+                </div>
+                
+                <div class="action-card" onclick="askQuestion('exercise')">
+                    <div class="action-icon">🏃‍♀️</div>
+                    <div class="action-title">Exercise Guidance</div>
+                    <div class="action-description">Safe pregnancy workouts</div>
+                </div>
+                
+                <div class="action-card" onclick="askQuestion('symptoms')">
+                    <div class="action-icon">⚠️</div>
+                    <div class="action-title">Symptoms Check</div>
+                    <div class="action-description">Understand pregnancy symptoms</div>
+                </div>
+                
+                <div class="action-card" onclick="askQuestion('preparation')">
+                    <div class="action-icon">🎒</div>
+                    <div class="action-title">Preparation Tips</div>
+                    <div class="action-description">Get ready for baby</div>
+                </div>
+                
+                <div class="action-card" onclick="askQuestion('mental')">
+                    <div class="action-icon">🧘‍♀️</div>
+                    <div class="action-title">Mental Health</div>
+                    <div class="action-description">Emotional wellbeing support</div>
+                </div>
+                
+                <div class="action-card" onclick="askQuestion('sleep')">
+                    <div class="action-icon">😴</div>
+                    <div class="action-title">Sleep Tips</div>
+                    <div class="action-description">Better rest during pregnancy</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Insights -->
+        <div class="insights-section">
+            <div class="insights-header">
+                <h3>🧠 AI Insights</h3>
+                <button onclick="generateInsight()" class="voice-btn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 10px 20px; font-size: 14px;">Generate New Insight</button>
+            </div>
+            
+            <div id="insights-container">
+                <div class="insight-card">
+                    <div class="insight-title">🌟 Personalized Tip</div>
+                    <div class="insight-content">
+                        Based on your current pregnancy stage (24 weeks), focus on calcium-rich foods like dairy products, leafy greens, and fortified foods. Your baby's bones are developing rapidly now, and adequate calcium intake is crucial for both your bone health and your baby's skeletal development.
+                    </div>
+                    <div class="insight-time">2 hours ago</div>
+                </div>
+                
+                <div class="insight-card">
+                    <div class="insight-title">📊 Trend Analysis</div>
+                    <div class="insight-content">
+                        Your vital signs have been stable over the past week. Blood pressure readings are within normal range, and weight gain is progressing appropriately for your gestational age. Continue with your current routine and maintain regular monitoring.
+                    </div>
+                    <div class="insight-time">5 hours ago</div>
+                </div>
+                
+                <div class="insight-card">
+                    <div class="insight-title">🎯 Recommendation</div>
+                    <div class="insight-content">
+                        Consider scheduling your glucose tolerance test soon if you haven't already. Most healthcare providers recommend this between 24-28 weeks to screen for gestational diabetes. Early detection and management can significantly improve outcomes for both mother and baby.
+                    </div>
+                    <div class="insight-time">1 day ago</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isListening = false;
+        let recognition = null;
+        let conversationHistory = [];
+
+        // Initialize speech recognition
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            recognition.onstart = () => {
+                isListening = true;
+                document.getElementById('voice-btn').classList.add('listening');
+                document.getElementById('voice-btn-text').textContent = '🔴 Listening...';
+                document.getElementById('voice-status').textContent = 'Listening... Speak clearly';
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                processVoiceCommand(transcript);
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error:', event.error);
+                stopListening();
+                document.getElementById('voice-status').textContent = 'Voice recognition error. Please try again.';
+            };
+
+            recognition.onend = () => {
+                stopListening();
+            };
+        }
+
+        function toggleVoiceAssistant() {
+            if (!recognition) {
+                alert('Voice recognition is not supported in your browser. Please try Chrome or Edge.');
+                return;
+            }
+
+            if (isListening) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        }
+
+        function stopListening() {
+            isListening = false;
+            document.getElementById('voice-btn').classList.remove('listening');
+            document.getElementById('voice-btn-text').textContent = '🎤 Start Voice Assistant';
+            document.getElementById('voice-status').textContent = 'Click to start voice interaction';
+        }
+
+        function processVoiceCommand(transcript) {
+            document.getElementById('voice-status').textContent = `You said: "${transcript}"`;
+            
+            // Process the voice command
+            const lowerTranscript = transcript.toLowerCase();
+            
+            if (lowerTranscript.includes('nutrition') || lowerTranscript.includes('food')) {
+                // Get pregnancy stage from localStorage
+                const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+                const pregnancy = currentUser.pregnancy || { weeks: 24 };
+                const week = pregnancy.weeks || 24;
+                
+                let nutritionAdvice = "";
+                if (week <= 12) {
+                    nutritionAdvice = "🌱 First Trimester Nutrition (Weeks 1-12): Focus on folate-rich foods like leafy greens, beans, and fortified cereals to prevent neural tube defects. Eat small, frequent meals to combat morning sickness. Stay hydrated with ginger tea and electrolytes.";
+                } else if (week <= 28) {
+                    nutritionAdvice = "🌿 Second Trimester Nutrition (Weeks 13-28): Increase iron-rich foods like red meat, spinach, and lentils to support blood volume expansion. Add calcium for baby's bone development. Include omega-3 fatty acids for brain development. Aim for 300 extra calories daily.";
+                } else {
+                    nutritionAdvice = "🌾 Third Trimester Nutrition (Weeks 29-40): Focus on smaller, nutrient-dense meals as baby crowds your stomach. Include vitamin C for immune support, fiber to prevent constipation, and continue iron and calcium. Avoid spicy foods that may trigger heartburn. Stay upright after meals.";
+                }
+                
+                speakResponse(nutritionAdvice);
+            } else if (lowerTranscript.includes('exercise') || lowerTranscript.includes('workout')) {
+                speakResponse("For safe pregnancy exercise, try walking 30 minutes daily, prenatal yoga, swimming, and gentle stretching. Avoid high-impact activities and always listen to your body.");
+            } else if (lowerTranscript.includes('symptoms') || lowerTranscript.includes('how do i feel')) {
+                speakResponse("Common pregnancy symptoms include nausea, fatigue, and back pain. Contact your doctor if you experience severe headaches, vision changes, or decreased baby movement.");
+            } else if (lowerTranscript.includes('sleep') || lowerTranscript.includes('tired')) {
+                speakResponse("For better sleep during pregnancy, try sleeping on your left side, use pillows for support, establish a bedtime routine, and avoid caffeine in the evening.");
+            } else {
+                speakResponse("I understand you're asking about " + transcript + ". Let me provide you with personalized guidance based on your pregnancy journey.");
+            }
+        }
+
+        function speakResponse(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                speechSynthesis.speak(utterance);
+                
+                // Also add to chat
+                addMessage('ai', text);
+            }
+        }
+
+        function playTip() {
+            const tips = [
+                "Remember to stay hydrated - aim for 8-10 glasses of water daily!",
+                "Practice pelvic tilts to relieve back pain and improve baby positioning.",
+                "Eat small, frequent meals to help with morning sickness.",
+                "Try pregnancy-safe exercises like walking and swimming.",
+                "Get plenty of rest - your body is working hard growing a baby!",
+                "Track your baby's movements daily, especially after 28 weeks.",
+                "Sleep on your left side to improve blood flow to the baby.",
+                "Include protein with every meal to help with baby's growth."
+            ];
+            
+            const randomTip = tips[Math.floor(Math.random() * tips.length)];
+            speakResponse(randomTip);
+        }
+
+        // Chat functionality
+        function handleChatInput(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            addMessage('user', message);
+            input.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            // Simulate AI response
+            setTimeout(() => {
+                hideTypingIndicator();
+                const response = generateAIResponse(message);
+                addMessage('ai', response);
+            }, 1500);
+        }
+
+        function addMessage(sender, message) {
+            const messagesContainer = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            messageDiv.innerHTML = `
+                <div class="message-bubble">
+                    ${message}
+                    <div class="message-time">${time}</div>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Save to conversation history
+            conversationHistory.push({ sender, message, time });
+        }
+
+        function showTypingIndicator() {
+            document.getElementById('typing-indicator').classList.add('show');
+        }
+
+        function hideTypingIndicator() {
+            document.getElementById('typing-indicator').classList.remove('show');
+        }
+
+        function generateAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('nutrition') || lowerMessage.includes('food') || lowerMessage.includes('eat')) {
+                // Get pregnancy stage from localStorage
+                const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+                const pregnancy = currentUser.pregnancy || { weeks: 24 };
+                const week = pregnancy.weeks || 24;
+                
+                let nutritionResponse = "";
+                if (week <= 12) {
+                    nutritionResponse = "🌱 First Trimester Nutrition (Weeks 1-12): Focus on folate-rich foods like leafy greens, beans, and fortified cereals to prevent neural tube defects. Eat small, frequent meals to combat morning sickness. Stay hydrated with ginger tea and electrolytes. Take prenatal vitamins with iron and folic acid.";
+                } else if (week <= 28) {
+                    nutritionResponse = "🌿 Second Trimester Nutrition (Weeks 13-28): Increase iron-rich foods like red meat, spinach, and lentils to support blood volume expansion. Add calcium for baby's bone development. Include omega-3 fatty acids for brain development. Aim for 300 extra calories daily. Focus on protein, healthy fats, and complex carbohydrates.";
+                } else {
+                    nutritionResponse = "🌾 Third Trimester Nutrition (Weeks 29-40): Focus on smaller, nutrient-dense meals as baby crowds your stomach. Include vitamin C for immune support, fiber to prevent constipation, and continue iron and calcium. Avoid spicy foods that may trigger heartburn. Stay upright after meals. Eat smaller portions more frequently throughout the day.";
+                }
+                
+                return nutritionResponse;
+            } else if (lowerMessage.includes('exercise') || lowerMessage.includes('workout') || lowerMessage.includes('active')) {
+                return "🏃‍♀️ Safe pregnancy exercises include: 30 minutes of walking daily, prenatal yoga, swimming, and gentle stretching. Avoid high-impact activities, contact sports, and exercises that involve lying flat on your back after the first trimester. Always listen to your body and stay hydrated!";
+            } else if (lowerMessage.includes('symptoms') || lowerMessage.includes('feel') || lowerMessage.includes('pain')) {
+                return "⚠️ Common pregnancy symptoms are normal, but contact your doctor immediately if you experience: Severe headaches, Vision changes, Vaginal bleeding, Decreased baby movement, Chest pain, or High fever. Always trust your instincts - if something feels wrong, call your provider!";
+            } else if (lowerMessage.includes('sleep') || lowerMessage.includes('tired') || lowerMessage.includes('rest')) {
+                return "😴 For better pregnancy sleep: Sleep on your left side, Use pillows for support (between knees, under belly), Establish a consistent bedtime routine, Avoid caffeine 6+ hours before bed, Take warm baths before bedtime, and Consider pregnancy-safe sleep positions.";
+            } else if (lowerMessage.includes('stress') || lowerMessage.includes('anxiety') || lowerMessage.includes('worried')) {
+                return "🧘‍♀️ Managing pregnancy stress: Practice deep breathing exercises, Try prenatal yoga or meditation, Connect with other expecting mothers, Talk about your feelings with your partner, Get regular gentle exercise, and Consider professional counseling if anxiety persists. You're doing great!";
+            } else if (lowerMessage.includes('baby') || lowerMessage.includes('movement') || lowerMessage.includes('kick')) {
+                return "👶 Baby movement tracking: Start counting kicks at 28 weeks (10 movements in 2 hours), Count at the same time daily when baby is active, Lie on your left side to encourage movement, Call your doctor if you notice decreased movement, and Remember every baby has different movement patterns!";
+            } else if (lowerMessage.includes('preparation') || lowerMessage.includes('ready') || lowerMessage.includes('hospital')) {
+                return "🎒 Preparation checklist: Pack your hospital bag (34-36 weeks), Install and practice with car seat, Arrange postpartum help and meal support, Take childbirth classes, Create a birth plan, and Prepare your home for baby's arrival. You've got this!";
+            } else {
+                return "🤔 I'm here to help with your pregnancy journey! I can provide guidance on nutrition, exercise, symptoms, sleep, stress management, baby movement, and preparation. What specific aspect of your pregnancy would you like to know more about?";
+            }
+        }
+
+        function askQuestion(topic) {
+            const questions = {
+                nutrition: "What foods should I focus on during pregnancy?",
+                exercise: "What exercises are safe during pregnancy?",
+                symptoms: "What pregnancy symptoms should I be concerned about?",
+                preparation: "How should I prepare for my baby's arrival?",
+                mental: "How can I manage stress and anxiety during pregnancy?",
+                sleep: "How can I sleep better during pregnancy?"
+            };
+            
+            document.getElementById('chat-input').value = questions[topic];
+            sendMessage();
+        }
+
+        function generateInsight() {
+            const insights = [
+                {
+                    title: "🌟 Personalized Nutrition Tip",
+                    content: "Based on your pregnancy stage, focus on omega-3 rich foods like salmon and walnuts to support your baby's brain development. These healthy fats also help reduce inflammation and may improve your mood during pregnancy."
+                },
+                {
+                    title: "📊 Health Trend Alert",
+                    content: "Your recent vital signs show excellent blood pressure control. Continue with your current diet and exercise routine. Regular monitoring is key to maintaining this healthy trend throughout your pregnancy."
+                },
+                {
+                    title: "🎯 Action Recommendation",
+                    content: "Consider scheduling a dental checkup soon. Pregnancy hormones can increase your risk of gum disease, and good oral health is linked to better pregnancy outcomes. Most dental procedures are safe during the second trimester."
+                },
+                {
+                    title: "💡 Wellness Insight",
+                    content: "Your answers suggest you may be experiencing some pregnancy-related anxiety. This is completely normal! Consider joining a pregnancy support group or trying mindfulness apps specifically designed for expecting mothers."
+                },
+                {
+                    title: "🔬 Medical Reminder",
+                    content: "Don't forget to discuss your birth plan with your healthcare provider at your next appointment. It's never too early to think about your preferences for labor and delivery."
+                }
+            ];
+            
+            const randomInsight = insights[Math.floor(Math.random() * insights.length)];
+            
+            const insightCard = document.createElement('div');
+            insightCard.className = 'insight-card';
+            insightCard.innerHTML = `
+                <div class="insight-title">${randomInsight.title}</div>
+                <div class="insight-content">${randomInsight.content}</div>
+                <div class="insight-time">Just now</div>
+            `;
+            
+            const container = document.getElementById('insights-container');
+            container.insertBefore(insightCard, container.firstChild);
+            
+            // Remove old insights if too many
+            const allInsights = container.querySelectorAll('.insight-card');
+            if (allInsights.length > 5) {
+                container.removeChild(allInsights[allInsights.length - 1]);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser && !window.location.pathname.includes('login.html') && !window.location.pathname.includes('signup.html')) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Generate initial insight
+            setTimeout(generateInsight, 1000);
+        });
+    </script>
+</body>
+</html>

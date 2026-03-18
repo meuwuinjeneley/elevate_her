@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test User Creation</title>
+</head>
+<body>
+    <h1>Test User Creation</h1>
+    <button onclick="createTestUser()">Create Test User</button>
+    <button onclick="checkUsers()">Check Users</button>
+    <button onclick="clearAll()">Clear All</button>
+    
+    <script>
+        function createTestUser() {
+            const testUser = {
+                email: 'test@example.com',
+                name: 'Test User',
+                role: 'mother',
+                password: '123456',
+                location: 'Test Location',
+                coordinates: { lat: 0, lng: 0 },
+                pregnancy: {
+                    weeks: 24,
+                    days: 168,
+                    months: 5.5,
+                    trimester: 2
+                },
+                createdAt: new Date().toISOString()
+            };
+            
+            const users = JSON.parse(localStorage.getItem('registeredUsers')) || {};
+            users['test@example.com'] = testUser;
+            localStorage.setItem('registeredUsers', JSON.stringify(users));
+            
+            alert('Test user created! Email: test@example.com, Password: 123456');
+        }
+        
+        function checkUsers() {
+            const users = JSON.parse(localStorage.getItem('registeredUsers')) || {};
+            console.log('Users:', users);
+            alert(`Found ${Object.keys(users).length} users. Check console.`);
+        }
+        
+        function clearAll() {
+            localStorage.removeItem('registeredUsers');
+            localStorage.removeItem('currentUser');
+            alert('All data cleared!');
+        }
+    </script>
+</body>
+</html>

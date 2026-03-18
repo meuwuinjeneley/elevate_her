@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kick Counter - Smart Maternal Tracker | Elevate Her</title>
+    <meta name="description" content="Professional fetal kick counting and movement tracking">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E91E63;
+            --primary-dark: #C2185B;
+            --secondary: #2196F3;
+            --secondary-light: #64B5F6;
+            --accent: #FFC107;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --bg: #F8F9FA;
+            --bg-light: #FFFFFF;
+            --text: #212529;
+            --text-light: #6C757D;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.16);
+            --shadow-xl: 0 12px 32px rgba(0,0,0,0.20);
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+            --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-success: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            width: 100%;
+            padding: 1.5rem 3rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-left {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .group-name {
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.3rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-left h1 {
+            margin: 0;
+            font-size: 1.75rem;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .back-btn {
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Main Container */
+        main {
+            width: 100%;
+            max-width: 1400px;
+            padding: 3rem 2rem;
+            margin: 0 auto;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Counter Section */
+        .counter-section {
+            background: var(--bg-light);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .counter-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .kick-display {
+            margin-bottom: 3rem;
+        }
+
+        .kick-count {
+            font-size: 8rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .kick-label {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .timer-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem 3rem;
+            border-radius: 20px;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-lg);
+            display: inline-block;
+        }
+
+        .controls {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .kick-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kick-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .kick-btn:hover::before {
+            left: 100%;
+        }
+
+        .kick-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .kick-btn:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .reset-btn {
+            background: var(--text);
+            color: white;
+            border: none;
+            padding: 1.5rem 2rem;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .reset-btn:hover {
+            background: #343a40;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Session Info */
+        .session-info {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 3rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .session-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .session-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .session-stat {
+            text-align: center;
+        }
+
+        .session-stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .session-stat-label {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Guidelines */
+        .guidelines {
+            background: var(--bg-light);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            margin-bottom: 3rem;
+        }
+
+        .guidelines h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        .guideline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .guideline-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+            margin-top: 0.2rem;
+        }
+
+        .guideline-content h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .guideline-content p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* History Section */
+        .history-section {
+            background: var(--bg-light);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .history-section h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        .history-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .history-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--success);
+            transition: all 0.3s ease;
+        }
+
+        .history-item:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .history-kicks {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--success);
+        }
+
+        .history-duration {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .history-date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+            
+            .nav-left h1 {
+                font-size: 1.4rem;
+            }
+            
+            .group-name {
+                font-size: 0.65rem;
+            }
+            
+            main {
+                padding: 2rem 1rem;
+            }
+            
+            .page-header h2 {
+                font-size: 2rem;
+            }
+            
+            .counter-section {
+                padding: 2rem;
+            }
+            
+            .kick-count {
+                font-size: 6rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .kick-btn {
+                padding: 1.2rem 2.5rem;
+                font-size: 1.3rem;
+            }
+            
+            .session-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .kick-count {
+                font-size: 5rem;
+            }
+            
+            .timer-display {
+                padding: 1rem 2rem;
+                font-size: 1.5rem;
+            }
+            
+            .session-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <span class="group-name">Elevate Her</span>
+            <h1>Smart Maternal Tracker</h1>
+        </div>
+        <a href="index.html" class="back-btn">← Back to Dashboard</a>
+    </nav>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <h2>👶 Kick Counter</h2>
+            <p>Professional fetal movement tracking for monitoring your baby's wellbeing</p>
+        </section>
+
+        <!-- Main Counter Section -->
+        <section class="counter-section">
+            <div class="kick-display">
+                <div class="kick-count" id="kickCount">0</div>
+                <div class="kick-label">Kicks Recorded</div>
+            </div>
+
+            <div class="timer-display" id="timerDisplay">00:00</div>
+
+            <div class="controls">
+                <button class="kick-btn" id="kickBtn">👆 Record Kick</button>
+                <button class="reset-btn" id="resetBtn">🔄 Reset Session</button>
+            </div>
+        </section>
+
+        <!-- Session Info -->
+        <section class="session-info">
+            <h3>📊 Current Session</h3>
+            <div class="session-stats">
+                <div class="session-stat">
+                    <div class="session-stat-value" id="sessionKicks">0</div>
+                    <div class="session-stat-label">Kicks</div>
+                </div>
+                <div class="session-stat">
+                    <div class="session-stat-value" id="sessionDuration">00:00</div>
+                    <div class="session-stat-label">Duration</div>
+                </div>
+                <div class="session-stat">
+                    <div class="session-stat-value" id="sessionRate">0</div>
+                    <div class="session-stat-label">Kicks/Hour</div>
+                </div>
+                <div class="session-stat">
+                    <div class="session-stat-value" id="sessionGoal">10</div>
+                    <div class="session-stat-label">Goal</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guidelines -->
+        <section class="guidelines">
+            <h3>📋 Kick Counting Guidelines</h3>
+            
+            <div class="guideline-item">
+                <div class="guideline-icon">⏰</div>
+                <div class="guideline-content">
+                    <h4>Best Time to Count</h4>
+                    <p>Count kicks when your baby is most active, usually in the evening after meals.</p>
+                </div>
+            </div>
+
+            <div class="guideline-item">
+                <div class="guideline-icon">🎯</div>
+                <div class="guideline-content">
+                    <h4>10 Kicks in 2 Hours</h4>
+                    <p>Most healthcare providers recommend counting 10 kicks within a 2-hour period.</p>
+                </div>
+            </div>
+
+            <div class="guideline-item">
+                <div class="guideline-icon">📝</div>
+                <div class="guideline-content">
+                    <h4>Track Consistently</h4>
+                    <p>Try to count at the same time each day to establish your baby's pattern.</p>
+                </div>
+            </div>
+
+            <div class="guideline-item">
+                <div class="guideline-icon">⚠️</div>
+                <div class="guideline-content">
+                    <h4>When to Contact Doctor</h4>
+                    <p>Contact your healthcare provider if you notice fewer than 10 kicks in 2 hours or if movement patterns change significantly.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="history-section">
+            <h3>📈 Recent Sessions</h3>
+            <div class="history-grid" id="historyGrid">
+                <p style="text-align: center; color: #999; grid-column: 1/-1;">No kick sessions yet. Start counting above!</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Check authentication
+        (function checkAuth() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+        })();
+
+        // Kick counter variables
+        let kickCount = 0;
+        let sessionStartTime = null;
+        let timerInterval = null;
+        let kickHistory = JSON.parse(localStorage.getItem('kickHistory')) || [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDisplay();
+            displayHistory();
+        });
+
+        // Record kick
+        document.getElementById('kickBtn').addEventListener('click', function() {
+            recordKick();
+        });
+
+        // Reset session
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            resetSession();
+        });
+
+        // Record kick function
+        function recordKick() {
+            // Start timer on first kick
+            if (kickCount === 0) {
+                sessionStartTime = new Date();
+                startTimer();
+            }
+
+            kickCount++;
+            updateDisplay();
+
+            // Visual feedback
+            const btn = document.getElementById('kickBtn');
+            btn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                btn.style.transform = 'scale(1)';
+            }, 100);
+
+            // Check if goal reached
+            if (kickCount >= 10) {
+                setTimeout(() => {
+                    if (confirm('Great! You\'ve reached 10 kicks. Save this session?')) {
+                        saveSession();
+                    }
+                }, 500);
+            }
+        }
+
+        // Start timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                const elapsed = Math.floor((new Date() - sessionStartTime) / 1000);
+                updateTimerDisplay(elapsed);
+            }, 1000);
+        }
+
+        // Update timer display
+        function updateTimerDisplay(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            const timeString = `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            
+            document.getElementById('timerDisplay').textContent = timeString;
+            document.getElementById('sessionDuration').textContent = timeString;
+        }
+
+        // Update display
+        function updateDisplay() {
+            document.getElementById('kickCount').textContent = kickCount;
+            document.getElementById('sessionKicks').textContent = kickCount;
+            
+            // Calculate kicks per hour
+            if (sessionStartTime) {
+                const elapsedHours = (new Date() - sessionStartTime) / (1000 * 60 * 60);
+                const kicksPerHour = Math.round(kickCount / elapsedHours);
+                document.getElementById('sessionRate').textContent = kicksPerHour;
+            }
+        }
+
+        // Reset session
+        function resetSession() {
+            if (kickCount > 0) {
+                if (confirm(`You have recorded ${kickCount} kicks. Save this session before resetting?`)) {
+                    saveSession();
+                } else {
+                    clearSession();
+                }
+            } else {
+                clearSession();
+            }
+        }
+
+        // Clear session
+        function clearSession() {
+            kickCount = 0;
+            sessionStartTime = null;
+            clearInterval(timerInterval);
+            updateDisplay();
+            document.getElementById('timerDisplay').textContent = '00:00';
+            document.getElementById('sessionDuration').textContent = '00:00';
+            document.getElementById('sessionRate').textContent = '0';
+        }
+
+        // Save session
+        function saveSession() {
+            if (kickCount === 0 || !sessionStartTime) return;
+
+            const session = {
+                kicks: kickCount,
+                duration: Math.floor((new Date() - sessionStartTime) / 1000),
+                timestamp: new Date().toISOString(),
+                date: new Date().toLocaleDateString(),
+                kicksPerHour: Math.round(kickCount / ((new Date() - sessionStartTime) / (1000 * 60 * 60)))
+            };
+
+            // Add to history
+            kickHistory.unshift(session);
+            
+            // Keep only last 10 sessions
+            if (kickHistory.length > 10) {
+                kickHistory = kickHistory.slice(0, 10);
+            }
+
+            // Save to localStorage
+            localStorage.setItem('kickHistory', JSON.stringify(kickHistory));
+
+            // Show success message
+            showSuccessMessage(`Session saved! ${kickCount} kicks recorded`);
+
+            // Clear for new session
+            clearSession();
+            displayHistory();
+        }
+
+        // Display history
+        function displayHistory() {
+            const historyGrid = document.getElementById('historyGrid');
+            
+            if (kickHistory.length === 0) {
+                historyGrid.innerHTML = '<p style="text-align: center; color: #999; grid-column: 1/-1;">No kick sessions yet. Start counting above!</p>';
+                return;
+            }
+
+            let historyHTML = '';
+            kickHistory.slice(0, 5).forEach(session => {
+                const duration = formatDuration(session.duration);
+                const date = new Date(session.timestamp);
+                const timeAgo = getTimeAgo(date);
+
+                historyHTML += `
+                    <div class="history-item">
+                        <div class="history-header">
+                            <div class="history-kicks">${session.kicks} kicks</div>
+                            <div class="history-duration">${duration}</div>
+                        </div>
+                        <div class="history-date">${date.toLocaleDateString()} • ${timeAgo}</div>
+                        ${session.kicksPerHour ? `<div style="margin-top: 0.5rem; color: var(--text-light);">${session.kicksPerHour} kicks/hour</div>` : ''}
+                    </div>
+                `;
+            });
+
+            historyGrid.innerHTML = historyHTML;
+        }
+
+        // Format duration
+        function formatDuration(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${minutes}m ${secs}s`;
+        }
+
+        // Get time ago string
+        function getTimeAgo(date) {
+            const seconds = Math.floor((new Date() - date) / 1000);
+            
+            if (seconds < 60) return 'just now';
+            if (seconds < 3600) return `${Math.floor(seconds / 60)} minutes ago`;
+            if (seconds < 86400) return `${Math.floor(seconds / 3600)} hours ago`;
+            return `${Math.floor(seconds / 86400)} days ago`;
+        }
+
+        // Show success message
+        function showSuccessMessage(message) {
+            const successDiv = document.createElement('div');
+            successDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--gradient-success);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 12px;
+                box-shadow: var(--shadow-xl);
+                z-index: 3000;
+                animation: slideIn 0.3s ease;
+            `;
+            successDiv.textContent = message;
+            document.body.appendChild(successDiv);
+
+            setTimeout(() => {
+                successDiv.remove();
+            }, 3000);
+        }
+
+        // Add slide in animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

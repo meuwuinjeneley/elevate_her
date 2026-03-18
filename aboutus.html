@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>About Us - Elevate Her</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .about-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 30px;
+        }
+        .about-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .about-header h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #E91E63 0%, #C2185B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+        .about-header p {
+            font-size: 1.3rem;
+            color: #6c757d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .mission-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 60px;
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+        }
+        .mission-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .mission-section p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        .value-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .value-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .value-description {
+            color: #666;
+            line-height: 1.6;
+        }
+        .team-section {
+            background: #f8f9fa;
+            padding: 60px;
+            border-radius: 20px;
+            margin-bottom: 60px;
+        }
+        .team-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #333;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+        .team-member {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #E91E63 0%, #C2185B 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: white;
+        }
+        .member-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .member-role {
+            color: #E91E63;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .member-bio {
+            color: #666;
+            line-height: 1.5;
+        }
+        .member-bio strong {
+            color: #E91E63;
+            font-weight: 700;
+        }
+        .features-section {
+            margin-bottom: 60px;
+        }
+        .features-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #333;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .feature-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+            min-width: 40px;
+        }
+        .feature-text h3 {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .feature-text p {
+            color: #666;
+            line-height: 1.5;
+        }
+        .contact-section {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 60px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        .contact-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .contact-item {
+            text-align: center;
+        }
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .contact-label {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .contact-value {
+            opacity: 0.9;
+        }
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 30px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+        .back-btn:hover {
+            background: #5a6268;
+        }
+        .stats-section {
+            background: white;
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 60px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        .stat-item {
+            padding: 20px;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #E91E63;
+            margin-bottom: 10px;
+        }
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="about-container">
+        <a href="index.html" class="back-btn">← Back to Home</a>
+        
+        <div class="about-header">
+            <h1>About Elevate Her</h1>
+            <p>Empowering mothers with professional medical-grade tracking tools and AI-powered guidance for a healthier pregnancy journey</p>
+        </div>
+
+        <!-- Mission Section -->
+        <div class="mission-section">
+            <h2>🌟 Our Mission</h2>
+            <p>To revolutionize maternal healthcare by providing expecting mothers with comprehensive, accessible, and professional tools that ensure the health and wellbeing of both mother and baby throughout their pregnancy journey.</p>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">50,000+</div>
+                    <div class="stat-label">Mothers Supported</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1M+</div>
+                    <div class="stat-label">Health Trackings</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">AI Support Available</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Core Values -->
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">🏥</div>
+                <h3 class="value-title">Medical Excellence</h3>
+                <p class="value-description">Professional medical-grade tools developed in collaboration with healthcare experts to ensure accuracy and reliability in maternal health tracking.</p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">🤖</div>
+                <h3 class="value-title">AI Innovation</h3>
+                <p class="value-description">Cutting-edge artificial intelligence providing personalized insights, early warning systems, and intelligent guidance throughout pregnancy.</p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">❤️</div>
+                <h3 class="value-title">Mother-Centered</h3>
+                <p class="value-description">Every feature designed with the mother's experience in mind, providing comfort, confidence, and peace of mind during this precious journey.</p>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <h2>🚀 What We Offer</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">❤️</div>
+                    <div class="feature-text">
+                        <h3>Vital Signs Tracking</h3>
+                        <p>Professional monitoring of blood pressure, weight, BMI, and glucose levels with automatic risk assessment</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">⚠️</div>
+                    <div class="feature-text">
+                        <h3>Danger Signs Detection</h3>
+                        <p>Comprehensive symptom identification with emergency alerts and medical guidance</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🎭</div>
+                    <div class="feature-text">
+                        <h3>Emotional Wellbeing</h3>
+                        <p>Mood tracking and mental health support for the emotional journey of pregnancy</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">👶</div>
+                    <div class="feature-text">
+                        <h3>Fetal Monitoring</h3>
+                        <p>Professional kick counter and movement tracking for baby's wellbeing</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🎤</div>
+                    <div class="feature-text">
+                        <h3>AI Assistant</h3>
+                        <p>24/7 voice-enabled AI consultation and personalized pregnancy guidance</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">💊</div>
+                    <div class="feature-text">
+                        <h3>Preparation Tools</h3>
+                        <p>Supplement tracking, health passport, and comprehensive preparation resources</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <div class="team-section">
+            <h2>🌟 Meet Our Amazing Team</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; font-size: 1.2rem; color: #666; line-height: 1.6;">
+                We're a passionate team of healthcare professionals, tech innovators, and creative minds united by one mission: 
+                revolutionizing maternal healthcare through cutting-edge technology and compassionate care. 
+                Each member brings unique expertise and dedication to ensure every mother's journey is safe, informed, and empowered.
+            </p>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">👨‍💻</div>
+                    <h3 class="member-name">Fotio Precious</h3>
+                    <div class="member-role">Lead Mobile App Developer & Full-Stack Engineer</div>
+                    <p class="member-bio">🚀 <strong>Tech Visionary & Mobile Expert</strong> - Brilliant mobile app developer with expertise in creating seamless, user-friendly healthcare applications. Specializes in React Native, Flutter, and progressive web apps that save lives through innovative technology.</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-avatar">👩‍💻</div>
+                    <h3 class="member-name">Meuwinje Nelly</h3>
+                    <div class="member-role">Network Engineer & Cybersecurity Specialist</div>
+                    <p class="member-bio">🔒 <strong>Digital Guardian & Network Architect</strong> - Expert network engineer ensuring rock-solid infrastructure and ironclad security for sensitive health data. Protects millions of mothers' data with cutting-edge cybersecurity protocols.</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-avatar">👨‍🎨</div>
+                    <h3 class="member-name">Bimin Blessing</h3>
+                    <div class="member-role">Product Designer & UX/UI Master</div>
+                    <p class="member-bio">🎨 <strong>Creative Genius & User Experience Wizard</strong> - Award-winning product designer who crafts beautiful, intuitive interfaces that make complex healthcare technology simple and delightful for every mother to use.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <h2>📞 Get in Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value">support@elevateher.com</div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-label">Phone</div>
+                    <div class="contact-value">694197322</div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-label">Location</div>
+                    <div class="contact-value">BAMENDA</div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">🕐</div>
+                    <div class="contact-label">Support Hours</div>
+                    <div class="contact-value">24/7 AI Support<br>9 AM - 6 PM Human Support</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

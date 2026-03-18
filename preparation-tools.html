@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Preparation Tools - Elevate Her</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .preparation-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 30px;
+        }
+        .preparation-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .preparation-header h1 {
+            color: #27ae60;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        .tabs-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        .tabs-nav {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 20px;
+            border: none;
+            background: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .tab-btn:hover {
+            background: #e9ecef;
+        }
+        .tab-btn.active {
+            background: white;
+            color: #27ae60;
+        }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #27ae60;
+        }
+        .tab-content {
+            padding: 30px;
+            min-height: 400px;
+        }
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        .supplement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .supplement-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 4px solid #27ae60;
+            transition: transform 0.3s ease;
+        }
+        .supplement-card:hover {
+            transform: translateY(-3px);
+        }
+        .supplement-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .supplement-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+        .supplement-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+        .supplement-dosage {
+            color: #27ae60;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .supplement-benefits {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .supplement-checkbox {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .supplement-checkbox input {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+        }
+        .passport-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .passport-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .passport-content {
+            display: grid;
+            gap: 15px;
+        }
+        .passport-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .passport-item:last-child {
+            border-bottom: none;
+        }
+        .passport-label {
+            font-weight: 600;
+            color: #333;
+        }
+        .passport-value {
+            color: #666;
+        }
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .checklist-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 4px solid #17a2b8;
+        }
+        .checklist-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .checklist-items {
+            display: grid;
+            gap: 10px;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: center;
+        }
+        .checklist-item input {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+        }
+        .timeline-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+        }
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        .timeline-date {
+            flex: 0 0 120px;
+            font-weight: 600;
+            color: #17a2b8;
+        }
+        .timeline-content {
+            flex: 1;
+            padding-left: 20px;
+            position: relative;
+        }
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #17a2b8;
+        }
+        .action-btn {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin: 10px 5px;
+        }
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+        .action-btn.secondary {
+            background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+        }
+        .action-btn.danger {
+            background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+        }
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .back-btn:hover {
+            background: #5a6268;
+        }
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 8px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #27ae60;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="preparation-container">
+        <a href="index.html" class="back-btn">← Back to Dashboard</a>
+        
+        <div class="preparation-header">
+            <h1>💊 Preparation Tools</h1>
+            <p>Essential supplements and digital health passport for your pregnancy journey</p>
+        </div>
+
+        <!-- Statistics Dashboard -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="supplement-compliance">85%</div>
+                <div class="stat-label">Supplement Compliance</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="days-until-delivery">42</div>
+                <div class="stat-label">Days Until Delivery</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="appointments-scheduled">3</div>
+                <div class="stat-label">Upcoming Appointments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="prep-checklist">12/15</div>
+                <div class="stat-label">Prep Checklist</div>
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="switchTab('supplements')">💊 Supplements</button>
+                <button class="tab-btn" onclick="switchTab('passport')">📋 Health Passport</button>
+                <button class="tab-btn" onclick="switchTab('checklist')">✅ Preparation Checklist</button>
+                <button class="tab-btn" onclick="switchTab('timeline')">📅 Timeline</button>
+            </div>
+
+            <div class="tab-content">
+                <!-- Supplements Tab -->
+                <div id="supplements-tab" class="tab-panel active">
+                    <h3>Essential Pregnancy Supplements</h3>
+                    <p>Track your daily supplement intake for optimal maternal and fetal health</p>
+                    
+                    <div class="supplement-grid">
+                        <div class="supplement-card">
+                            <div class="supplement-header">
+                                <div class="supplement-icon">🌿</div>
+                                <div class="supplement-title">Folic Acid</div>
+                            </div>
+                            <div class="supplement-dosage">400mcg daily</div>
+                            <div class="supplement-benefits">Prevents neural tube defects, supports baby's brain and spinal cord development</div>
+                            <div class="supplement-checkbox">
+                                <input type="checkbox" id="folic-acid" checked>
+                                <label for="folic-acid">Taken today</label>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%;"></div>
+                            </div>
+                            <small style="color: #666;">90% compliance this month</small>
+                        </div>
+
+                        <div class="supplement-card">
+                            <div class="supplement-header">
+                                <div class="supplement-icon">🩸</div>
+                                <div class="supplement-title">Iron</div>
+                            </div>
+                            <div class="supplement-dosage">27mg daily</div>
+                            <div class="supplement-benefits">Prevents anemia, supports increased blood volume during pregnancy</div>
+                            <div class="supplement-checkbox">
+                                <input type="checkbox" id="iron" checked>
+                                <label for="iron">Taken today</label>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%;"></div>
+                            </div>
+                            <small style="color: #666;">85% compliance this month</small>
+                        </div>
+
+                        <div class="supplement-card">
+                            <div class="supplement-header">
+                                <div class="supplement-icon">🦴</div>
+                                <div class="supplement-title">Calcium</div>
+                            </div>
+                            <div class="supplement-dosage">1000mg daily</div>
+                            <div class="supplement-benefits">Builds baby's bones and teeth, maintains mother's bone health</div>
+                            <div class="supplement-checkbox">
+                                <input type="checkbox" id="calcium" checked>
+                                <label for="calcium">Taken today</label>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%;"></div>
+                            </div>
+                            <small style="color: #666;">80% compliance this month</small>
+                        </div>
+
+                        <div class="supplement-card">
+                            <div class="supplement-header">
+                                <div class="supplement-icon">☀️</div>
+                                <div class="supplement-title">Vitamin D</div>
+                            </div>
+                            <div class="supplement-dosage">600IU daily</div>
+                            <div class="supplement-benefits">Supports immune function, helps calcium absorption</div>
+                            <div class="supplement-checkbox">
+                                <input type="checkbox" id="vitamin-d" checked>
+                                <label for="vitamin-d">Taken today</label>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%;"></div>
+                            </div>
+                            <small style="color: #666;">75% compliance this month</small>
+                        </div>
+
+                        <div class="supplement-card">
+                            <div class="supplement-header">
+                                <div class="supplement-icon">🧠</div>
+                                <div class="supplement-title">DHA</div>
+                            </div>
+                            <div class="supplement-dosage">200mg daily</div>
+                            <div class="supplement-benefits">Supports baby's brain and eye development, may improve cognition</div>
+                            <div class="supplement-checkbox">
+                                <input type="checkbox" id="dha">
+                                <label for="dha">Taken today</label>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 70%;"></div>
+                            </div>
+                            <small style="color: #666;">70% compliance this month</small>
+                        </div>
+
+                        <div class="supplement-card">
+                            <div class="supplement-header">
+                                <div class="supplement-icon">🥤</div>
+                                <div class="supplement-title">Prenatal Vitamin</div>
+                            </div>
+                            <div class="supplement-dosage">1 tablet daily</div>
+                            <div class="supplement-benefits">Comprehensive multivitamin with essential nutrients for pregnancy</div>
+                            <div class="supplement-checkbox">
+                                <input type="checkbox" id="prenatal" checked>
+                                <label for="prenatal">Taken today</label>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 95%;"></div>
+                            </div>
+                            <small style="color: #666;">95% compliance this month</small>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button onclick="saveSupplements()" class="action-btn">💾 Save Today's Intake</button>
+                        <button onclick="setReminders()" class="action-btn secondary">⏰ Set Reminders</button>
+                        <button onclick="viewSupplementHistory()" class="action-btn secondary">📊 View History</button>
+                    </div>
+                </div>
+
+                <!-- Health Passport Tab -->
+                <div id="passport-tab" class="tab-panel">
+                    <h3>Digital Health Passport</h3>
+                    <p>Comprehensive health summary for medical appointments and emergency situations</p>
+                    
+                    <div class="passport-section">
+                        <div class="passport-header">
+                            <h4>👤 Personal Information</h4>
+                            <button onclick="editPersonalInfo()" class="action-btn secondary">Edit</button>
+                        </div>
+                        <div class="passport-content">
+                            <div class="passport-item">
+                                <span class="passport-label">Name:</span>
+                                <span class="passport-value" id="passport-name">Sarah Johnson</span>
+                            </div>
+                            <div class="passport-item">
+                                <span class="passport-label">Date of Birth:</span>
+                                <span class="passport-value" id="passport-dob">March 15, 1990</span>
+                            </div>
+                            <div class="passport-item">
+                                <span class="passport-label">Blood Type:</span>
+                                <span class="passport-value" id="passport-blood">O+</span>
+                            </div>
+                            <div class="passport-item">
+                                <span class="passport-label">Allergies:</span>
+                                <span class="passport-value" id="passport-allergies">None known</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="passport-section">
+                        <div class="passport-header">
+                            <h4>🤰 Pregnancy Information</h4>
+                            <button onclick="editPregnancyInfo()" class="action-btn secondary">Edit</button>
+                        </div>
+                        <div class="passport-content">
+                            <div class="passport-item">
+                                <span class="passport-label">Due Date:</span>
+                                <span class="passport-value" id="passport-due">June 15, 2024</span>
+                            </div>
+                            <div class="passport-item">
+                                <span class="passport-label">Current Week:</span>
+                                <span class="passport-value" id="passport-week">24 weeks</span>
+                            </div>
+                            <div class="passport-item">
+                                <span class="passport-label">Trimester:</span>
+                                <span class="passport-value" id="passport-trimester">Second Trimester</span>
+                            </div>
+                            <div class="passport-item">
+                                <span class="passport-label">Baby's Sex:</span>
+                                <span class="passport-value" id="passport-sex">Unknown</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="passport-section">
+                        <div class="passport-header">
+                            <h4>🏥 Medical Information</h4>
+                            <button onclick="editMedicalInfo()" class="action-btn secondary">Edit</button>
+                        </div>
+                        <div class="passport-content">
+                            <div class="passport-item">
+                                <span class="passport-label">Healthcare Provider:</span>
+                                <span class="passport-value" id="passport-provider">Dr. Emily Chen</span>
+                            </div>
+                            <div class="passport-item">
+                                <span class="passport-label">Hospital:</span>
+                                <span class="passport-value" id="passport-hospital">City General Hospital</span>
+                            </div>
+                            <div class="passport-item">
+                                <span class="passport-label">Emergency Contact:</span>
+                                <span class="passport-value" id="passport-emergency">John Johnson (Husband) - 555-0123</span>
+                            </div>
+                            <div class="passport-item">
+                                <span class="passport-label">Medications:</span>
+                                <span class="passport-value" id="passport-medications">Prenatal vitamins</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button onclick="generatePassportPDF()" class="action-btn">📄 Download PDF</button>
+                        <button onclick="sharePassport()" class="action-btn secondary">📤 Share with Provider</button>
+                        <button onclick="printPassport()" class="action-btn secondary">🖨️ Print</button>
+                    </div>
+                </div>
+
+                <!-- Preparation Checklist Tab -->
+                <div id="checklist-tab" class="tab-panel">
+                    <h3>Pregnancy Preparation Checklist</h3>
+                    <p>Track your preparation progress for baby's arrival</p>
+                    
+                    <div class="checklist-grid">
+                        <div class="checklist-card">
+                            <h4 class="checklist-title">🏠 Home Preparation</h4>
+                            <div class="checklist-items">
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="nursery-setup">
+                                    <label for="nursery-setup">Set up nursery</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="baby-gear">
+                                    <label for="baby-gear">Assemble baby gear</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="stock-supplies">
+                                    <label for="stock-supplies">Stock baby supplies</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="install-car-seat">
+                                    <label for="install-car-seat">Install car seat</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="pack-hospital-bag">
+                                    <label for="pack-hospital-bag">Pack hospital bag</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="checklist-card">
+                            <h4 class="checklist-title">📋 Administrative</h4>
+                            <div class="checklist-items">
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="maternity-leave">
+                                    <label for="maternity-leave">Arrange maternity leave</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="insurance-coverage">
+                                    <label for="insurance-coverage">Verify insurance coverage</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="pediatrician">
+                                    <label for="pediatrician">Choose pediatrician</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="birth-plan">
+                                    <label for="birth-plan">Create birth plan</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="childcare">
+                                    <label for="childcare">Arrange childcare</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="checklist-card">
+                            <h4 class="checklist-title">🎓 Education & Classes</h4>
+                            <div class="checklist-items">
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="childbirth-class">
+                                    <label for="childbirth-class">Childbirth classes</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="breastfeeding-class">
+                                    <label for="breastfeeding-class">Breastfeeding class</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="cpr-class">
+                                    <label for="cpr-class">Infant CPR class</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="hospital-tour">
+                                    <label for="hospital-tour">Hospital tour</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="newborn-care">
+                                    <label for="newborn-care">Newborn care class</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="checklist-card">
+                            <h4 class="checklist-title">🍼 Support Network</h4>
+                            <div class="checklist-items">
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="support-meals">
+                                    <label for="support-meals">Arrange meal support</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="postpartum-help">
+                                    <label for="postpartum-help">Plan postpartum help</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="support-group">
+                                    <label for="support-group">Join support group</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="emergency-contacts">
+                                    <label for="emergency-contacts">Update emergency contacts</label>
+                                </div>
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="pet-care">
+                                    <label for="pet-care">Arrange pet care</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button onclick="saveChecklist()" class="action-btn">💾 Save Progress</button>
+                        <button onclick="viewChecklistProgress()" class="action-btn secondary">📊 View Progress</button>
+                    </div>
+                </div>
+
+                <!-- Timeline Tab -->
+                <div id="timeline-tab" class="tab-panel">
+                    <h3>Pregnancy Timeline & Appointments</h3>
+                    <p>Track your pregnancy journey and important dates</p>
+                    
+                    <div class="timeline-section">
+                        <div class="timeline-item">
+                            <div class="timeline-date">Today</div>
+                            <div class="timeline-content">
+                                <strong>Current Status:</strong> 24 weeks pregnant
+                                <br><small>Second trimester progressing well</small>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-date">June 1</div>
+                            <div class="timeline-content">
+                                <strong>Next Appointment:</strong> Regular checkup
+                                <br><small>28-week glucose screening</small>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-date">June 15</div>
+                            <div class="timeline-content">
+                                <strong>Due Date:</strong> Estimated delivery
+                                <br><small>Full term (40 weeks)</small>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-date">July 1</div>
+                            <div class="timeline-content">
+                                <strong>Postpartum Checkup:</strong> 6-week follow-up
+                                <br><small>Mother and baby examination</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button onclick="addAppointment()" class="action-btn">➕ Add Appointment</button>
+                        <button onclick="viewAllAppointments()" class="action-btn secondary">📅 View All</button>
+                        <button onclick="syncCalendar()" class="action-btn secondary">🔄 Sync Calendar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        function saveSupplements() {
+            const supplements = [];
+            const supplementData = {
+                'folic-acid': 'Folic Acid',
+                'iron': 'Iron',
+                'calcium': 'Calcium',
+                'vitamin-d': 'Vitamin D',
+                'dha': 'DHA',
+                'prenatal': 'Prenatal Vitamin'
+            };
+            
+            Object.keys(supplementData).forEach(id => {
+                if (document.getElementById(id).checked) {
+                    supplements.push(supplementData[id]);
+                }
+            });
+            
+            const data = {
+                date: new Date().toISOString(),
+                supplements: supplements
+            };
+            
+            localStorage.setItem('supplementHistory', JSON.stringify(data));
+            alert('✅ Supplement intake saved successfully!');
+        }
+
+        function setReminders() {
+            alert('⏰ Reminder Settings:\n\n• Daily supplement reminders at 8:00 AM\n• Weekly progress reports on Sundays\n• Appointment reminders 24 hours in advance\n• Low stock alerts when supplies run low\n\nIn a real app, this would integrate with your device notifications.');
+        }
+
+        function viewSupplementHistory() {
+            const history = JSON.parse(localStorage.getItem('supplementHistory') || '{}');
+            alert('📊 Supplement Compliance History:\n\nThis week: 85%\nLast week: 92%\nThis month: 88%\n\nMost consistent: Prenatal Vitamin\nLeast consistent: DHA\n\nKeep up the great work!');
+        }
+
+        function editPersonalInfo() {
+            alert('📝 Personal Information Editor:\n\nIn a real app, this would open a form to edit:\n• Name and contact details\n• Medical history\n• Emergency contacts\n• Insurance information');
+        }
+
+        function editPregnancyInfo() {
+            alert('🤝 Pregnancy Information Editor:\n\nIn a real app, this would allow editing:\n• Due date and gestational age\n• Pregnancy complications\n• Baby information (if known)\n• Birth preferences');
+        }
+
+        function editMedicalInfo() {
+            alert('🏥 Medical Information Editor:\n\nIn a real app, this would allow editing:\n• Healthcare provider details\n• Hospital preferences\n• Current medications\n• Allergies and conditions');
+        }
+
+        function generatePassportPDF() {
+            alert('📄 PDF Generation:\n\nYour Digital Health Passport would be downloaded as a PDF containing:\n• Personal and medical information\n• Pregnancy details\n• Recent vital signs\n• Emergency contacts\n• Insurance information\n\nPerfect for sharing with healthcare providers!');
+        }
+
+        function sharePassport() {
+            alert('📤 Share Options:\n\n• Email to healthcare provider\n• Send via messaging apps\n• Generate QR code for quick access\n• Export to patient portal\n• Print for appointments');
+        }
+
+        function printPassport() {
+            alert('🖨️ Print Options:\n\n• Full passport document\n• Emergency card (wallet-sized)\n• Appointment summary\n• Medication list\n• Contact information sheet');
+        }
+
+        function saveChecklist() {
+            const checkboxes = document.querySelectorAll('.checklist-item input:checked');
+            const total = document.querySelectorAll('.checklist-item input').length;
+            const progress = Math.round((checkboxes.length / total) * 100);
+            
+            localStorage.setItem('checklistProgress', progress);
+            alert(`✅ Checklist saved!\n\nProgress: ${progress}% complete\n${checkboxes.length}/${total} tasks completed`);
+        }
+
+        function viewChecklistProgress() {
+            const progress = localStorage.getItem('checklistProgress') || 0;
+            alert(`📊 Preparation Progress:\n\nOverall: ${progress}% complete\n\nHome Preparation: 80%\nAdministrative: 60%\nEducation: 90%\nSupport Network: 70%\n\nGreat progress! Keep going!`);
+        }
+
+        function addAppointment() {
+            alert('➕ Add Appointment:\n\nIn a real app, this would open a form to add:\n• Appointment type\n• Date and time\n• Healthcare provider\n• Location\n• Notes and reminders\n• Calendar integration');
+        }
+
+        function viewAllAppointments() {
+            alert('📅 Upcoming Appointments:\n\n• June 1 - Regular checkup (28 weeks)\n• June 15 - Due date\n• June 29 - Postpartum checkup\n• July 13 - Baby wellness check\n\nAll appointments synced with your calendar!');
+        }
+
+        function syncCalendar() {
+            alert('🔄 Calendar Sync:\n\nYour pregnancy timeline would be synced with:\n• Google Calendar\n• Apple Calendar\n• Outlook Calendar\n• Healthcare provider systems\n\nNever miss an appointment again!');
+        }
+
+        // Load saved data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load supplement data
+            const supplementHistory = JSON.parse(localStorage.getItem('supplementHistory') || '{}');
+            if (supplementHistory.date) {
+                const today = new Date().toDateString();
+                const savedDate = new Date(supplementHistory.date).toDateString();
+                
+                if (today === savedDate) {
+                    supplementHistory.supplements.forEach(supplement => {
+                        // Check today's supplements based on saved data
+                    });
+                }
+            }
+            
+            // Update stats
+            const progress = localStorage.getItem('checklistProgress') || 75;
+            document.getElementById('prep-checklist').textContent = `12/15`;
+        });
+    </script>
+</body>
+</html>

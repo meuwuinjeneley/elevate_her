@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Tracker - Smart Maternal Tracker | Elevate Her</title>
+    <meta name="description" content="Track your emotional wellbeing during pregnancy">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E91E63;
+            --primary-dark: #C2185B;
+            --secondary: #2196F3;
+            --secondary-light: #64B5F6;
+            --accent: #FFC107;
+            --bg: #F8F9FA;
+            --bg-light: #FFFFFF;
+            --text: #212529;
+            --text-light: #6C757D;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.16);
+            --shadow-xl: 0 12px 32px rgba(0,0,0,0.20);
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+            --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            width: 100%;
+            padding: 1.5rem 3rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-left {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .group-name {
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.3rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-left h1 {
+            margin: 0;
+            font-size: 1.75rem;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .back-btn {
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Main Container */
+        main {
+            width: 100%;
+            max-width: 1400px;
+            padding: 3rem 2rem;
+            margin: 0 auto;
+        }
+
+        /* Header Section */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Mood Input Section */
+        .mood-input-section {
+            background: var(--bg-light);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mood-input-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .mood-input-section h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        .mood-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .mood-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mood-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--secondary);
+        }
+
+        .mood-card.selected {
+            border-color: var(--primary);
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .mood-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .mood-card:hover .mood-emoji {
+            animation: bounce 0.5s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .mood-label {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .mood-description {
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .notes-section {
+            margin-top: 2rem;
+        }
+
+        .notes-section label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .notes-section textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        .notes-section textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+        }
+
+        .save-mood-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .save-mood-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .save-mood-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Analytics Section */
+        .analytics-section {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            border-top: 4px solid var(--accent);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Mood History */
+        .mood-history {
+            background: var(--bg-light);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .mood-history h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        .history-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .history-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 1.5rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .history-item:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .history-mood {
+            font-size: 2rem;
+            width: 60px;
+            text-align: center;
+        }
+
+        .history-details {
+            flex: 1;
+        }
+
+        .history-mood-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.3rem;
+            text-transform: capitalize;
+        }
+
+        .history-notes {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .history-timestamp {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+            
+            .nav-left h1 {
+                font-size: 1.4rem;
+            }
+            
+            .group-name {
+                font-size: 0.65rem;
+            }
+            
+            main {
+                padding: 2rem 1rem;
+            }
+            
+            .page-header h2 {
+                font-size: 2rem;
+            }
+            
+            .mood-input-section {
+                padding: 2rem;
+            }
+            
+            .mood-options {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .analytics-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .mood-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <span class="group-name">Elevate Her</span>
+            <h1>Smart Maternal Tracker</h1>
+        </div>
+        <a href="index.html" class="back-btn">← Back to Dashboard</a>
+    </nav>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <h2>🎭 Mood Tracker</h2>
+            <p>Monitor your emotional wellbeing throughout your pregnancy journey</p>
+        </section>
+
+        <!-- Mood Input Section -->
+        <section class="mood-input-section">
+            <h3>How are you feeling today?</h3>
+            
+            <div class="mood-options">
+                <div class="mood-card" data-mood="happy">
+                    <span class="mood-emoji">😊</span>
+                    <div class="mood-label">Happy</div>
+                    <div class="mood-description">Feeling positive and joyful</div>
+                </div>
+                
+                <div class="mood-card" data-mood="excited">
+                    <span class="mood-emoji">🤗</span>
+                    <div class="mood-label">Excited</div>
+                    <div class="mood-description">Eager and enthusiastic</div>
+                </div>
+                
+                <div class="mood-card" data-mood="calm">
+                    <span class="mood-emoji">😌</span>
+                    <div class="mood-label">Calm</div>
+                    <div class="mood-description">Peaceful and relaxed</div>
+                </div>
+                
+                <div class="mood-card" data-mood="anxious">
+                    <span class="mood-emoji">😰</span>
+                    <div class="mood-label">Anxious</div>
+                    <div class="mood-description">Worried or nervous</div>
+                </div>
+                
+                <div class="mood-card" data-mood="sad">
+                    <span class="mood-emoji">😢</span>
+                    <div class="mood-label">Sad</div>
+                    <div class="mood-description">Feeling down or emotional</div>
+                </div>
+                
+                <div class="mood-card" data-mood="tired">
+                    <span class="mood-emoji">😴</span>
+                    <div class="mood-label">Tired</div>
+                    <div class="mood-description">Low energy or exhausted</div>
+                </div>
+            </div>
+
+            <div class="notes-section">
+                <label for="moodNotes">Add notes (optional)</label>
+                <textarea id="moodNotes" placeholder="What's on your mind today? Any specific feelings or events?"></textarea>
+            </div>
+
+            <button class="save-mood-btn" id="saveMoodBtn" disabled>Save Mood Entry</button>
+        </section>
+
+        <!-- Analytics Section -->
+        <section class="analytics-section">
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalEntries">0</div>
+                    <div class="stat-label">Total Entries</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number" id="currentStreak">0</div>
+                    <div class="stat-label">Day Streak</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number" id="dominantMood">-</div>
+                    <div class="stat-label">Dominant Mood</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mood History -->
+        <section class="mood-history">
+            <h3>📊 Your Mood History</h3>
+            <div class="history-grid" id="historyGrid">
+                <p style="text-align: center; color: #999; grid-column: 1/-1;">No mood entries yet. Start tracking above!</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Check authentication
+        (function checkAuth() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+        })();
+
+        // Mood tracking data
+        let selectedMood = null;
+        let moodHistory = JSON.parse(localStorage.getItem('moodHistory')) || [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMoodCards();
+            updateAnalytics();
+            displayMoodHistory();
+        });
+
+        // Initialize mood cards
+        function initializeMoodCards() {
+            const moodCards = document.querySelectorAll('.mood-card');
+            
+            moodCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remove previous selection
+                    moodCards.forEach(c => c.classList.remove('selected'));
+                    
+                    // Add selection to clicked card
+                    this.classList.add('selected');
+                    selectedMood = this.dataset.mood;
+                    
+                    // Enable save button
+                    document.getElementById('saveMoodBtn').disabled = false;
+                });
+            });
+        }
+
+        // Save mood entry
+        document.getElementById('saveMoodBtn').addEventListener('click', function() {
+            if (!selectedMood) {
+                alert('Please select a mood first');
+                return;
+            }
+
+            const notes = document.getElementById('moodNotes').value;
+            const timestamp = new Date().toISOString();
+            
+            const moodEntry = {
+                mood: selectedMood,
+                emoji: getMoodEmoji(selectedMood),
+                notes: notes,
+                timestamp: timestamp,
+                date: new Date().toLocaleDateString()
+            };
+
+            // Add to history
+            moodHistory.unshift(moodEntry);
+            
+            // Keep only last 30 entries
+            if (moodHistory.length > 30) {
+                moodHistory = moodHistory.slice(0, 30);
+            }
+
+            // Save to localStorage
+            localStorage.setItem('moodHistory', JSON.stringify(moodHistory));
+
+            // Show success message
+            showSuccessMessage('Mood entry saved successfully!');
+
+            // Reset form
+            resetForm();
+
+            // Update display
+            updateAnalytics();
+            displayMoodHistory();
+        });
+
+        // Get mood emoji
+        function getMoodEmoji(mood) {
+            const emojis = {
+                'happy': '😊',
+                'excited': '🤗',
+                'calm': '😌',
+                'anxious': '😰',
+                'sad': '😢',
+                'tired': '😴'
+            };
+            return emojis[mood] || '😐';
+        }
+
+        // Reset form
+        function resetForm() {
+            document.querySelectorAll('.mood-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById('moodNotes').value = '';
+            document.getElementById('saveMoodBtn').disabled = true;
+            selectedMood = null;
+        }
+
+        // Update analytics
+        function updateAnalytics() {
+            // Total entries
+            document.getElementById('totalEntries').textContent = moodHistory.length;
+
+            // Calculate streak
+            const streak = calculateStreak();
+            document.getElementById('currentStreak').textContent = streak;
+
+            // Find dominant mood
+            const dominantMood = findDominantMood();
+            document.getElementById('dominantMood').textContent = dominantMood.emoji;
+        }
+
+        // Calculate day streak
+        function calculateStreak() {
+            if (moodHistory.length === 0) return 0;
+
+            let streak = 0;
+            const today = new Date().toDateString();
+            let checkDate = new Date();
+
+            while (streak < moodHistory.length) {
+                const entryDate = new Date(moodHistory[streak].timestamp).toDateString();
+                
+                if (entryDate === checkDate.toDateString()) {
+                    streak++;
+                    checkDate.setDate(checkDate.getDate() - 1);
+                } else {
+                    break;
+                }
+            }
+
+            return streak;
+        }
+
+        // Find dominant mood
+        function findDominantMood() {
+            if (moodHistory.length === 0) return { emoji: '-', mood: 'none' };
+
+            const moodCounts = {};
+            moodHistory.forEach(entry => {
+                moodCounts[entry.mood] = (moodCounts[entry.mood] || 0) + 1;
+            });
+
+            let maxCount = 0;
+            let dominantMood = 'happy';
+
+            for (const [mood, count] of Object.entries(moodCounts)) {
+                if (count > maxCount) {
+                    maxCount = count;
+                    dominantMood = mood;
+                }
+            }
+
+            return {
+                mood: dominantMood,
+                emoji: getMoodEmoji(dominantMood)
+            };
+        }
+
+        // Display mood history
+        function displayMoodHistory() {
+            const historyGrid = document.getElementById('historyGrid');
+            
+            if (moodHistory.length === 0) {
+                historyGrid.innerHTML = '<p style="text-align: center; color: #999; grid-column: 1/-1;">No mood entries yet. Start tracking above!</p>';
+                return;
+            }
+
+            let historyHTML = '';
+            moodHistory.slice(0, 10).forEach(entry => {
+                const date = new Date(entry.timestamp);
+                const timeAgo = getTimeAgo(date);
+
+                historyHTML += `
+                    <div class="history-item">
+                        <div class="history-mood">${entry.emoji}</div>
+                        <div class="history-details">
+                            <div class="history-mood-name">${entry.mood}</div>
+                            ${entry.notes ? `<div class="history-notes">"${entry.notes}"</div>` : ''}
+                            <div class="history-timestamp">${date.toLocaleDateString()} • ${timeAgo}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            historyGrid.innerHTML = historyHTML;
+        }
+
+        // Get time ago string
+        function getTimeAgo(date) {
+            const seconds = Math.floor((new Date() - date) / 1000);
+            
+            if (seconds < 60) return 'just now';
+            if (seconds < 3600) return `${Math.floor(seconds / 60)} minutes ago`;
+            if (seconds < 86400) return `${Math.floor(seconds / 3600)} hours ago`;
+            return `${Math.floor(seconds / 86400)} days ago`;
+        }
+
+        // Show success message
+        function showSuccessMessage(message) {
+            const successDiv = document.createElement('div');
+            successDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--gradient-primary);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 12px;
+                box-shadow: var(--shadow-xl);
+                z-index: 3000;
+                animation: slideIn 0.3s ease;
+            `;
+            successDiv.textContent = message;
+            document.body.appendChild(successDiv);
+
+            setTimeout(() => {
+                successDiv.remove();
+            }, 3000);
+        }
+
+        // Add slide in animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

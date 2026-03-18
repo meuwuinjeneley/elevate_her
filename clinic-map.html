@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Map - Smart Maternal Tracker | Elevate Her</title>
+    <meta name="description" content="Find nearby healthcare facilities and clinics">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        :root {
+            --primary: #E91E63;
+            --primary-dark: #C2185B;
+            --secondary: #2196F3;
+            --secondary-light: #64B5F6;
+            --accent: #FFC107;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+            --bg: #F8F9FA;
+            --bg-light: #FFFFFF;
+            --text: #212529;
+            --text-light: #6C757D;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.16);
+            --shadow-xl: 0 12px 32px rgba(0,0,0,0.20);
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+            --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            width: 100%;
+            padding: 1.5rem 3rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-left {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .group-name {
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.3rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-left h1 {
+            margin: 0;
+            font-size: 1.75rem;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .back-btn {
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Main Container */
+        main {
+            width: 100%;
+            max-width: 1400px;
+            padding: 3rem 2rem;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            height: calc(100vh - 120px);
+        }
+
+        /* Map Section */
+        .map-section {
+            background: var(--bg-light);
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            position: relative;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+            min-height: 500px;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--bg-light);
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            max-width: 300px;
+        }
+
+        .location-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .location-icon {
+            font-size: 1.2rem;
+        }
+
+        .location-text {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .search-controls {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.5rem 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .search-btn {
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Clinic List Section */
+        .clinic-list-section {
+            background: var(--bg-light);
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            overflow-y: auto;
+            max-height: calc(100vh - 120px);
+        }
+
+        .clinic-list-header {
+            padding: 2rem 2rem 1rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .clinic-list-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .clinic-count {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .clinic-list {
+            padding: 1rem;
+        }
+
+        .clinic-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .clinic-item:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-md);
+            border-left-color: var(--primary);
+        }
+
+        .clinic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .clinic-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.3rem;
+        }
+
+        .clinic-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-open {
+            background: var(--success);
+            color: white;
+        }
+
+        .status-closed {
+            background: var(--danger);
+            color: white;
+        }
+
+        .status-emergency {
+            background: var(--warning);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .clinic-details {
+            margin-bottom: 1rem;
+        }
+
+        .clinic-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .detail-icon {
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .clinic-hours {
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+        }
+
+        .hours-day {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .hours-time {
+            color: var(--text-light);
+        }
+
+        .clinic-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .call-btn {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+
+        .call-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .directions-btn {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .directions-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .distance-badge {
+            background: var(--accent);
+            color: var(--text);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            main {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .clinic-list-section {
+                max-height: 600px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+            
+            .nav-left h1 {
+                font-size: 1.4rem;
+            }
+            
+            .group-name {
+                font-size: 0.65rem;
+            }
+            
+            main {
+                padding: 2rem 1rem;
+            }
+
+            .map-overlay {
+                position: relative;
+                top: 10px;
+                left: 10px;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .clinic-actions {
+                flex-direction: column;
+            }
+            
+            .clinic-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <span class="group-name">Elevate Her</span>
+            <h1>Smart Maternal Tracker</h1>
+        </div>
+        <a href="index.html" class="back-btn">← Back to Dashboard</a>
+    </nav>
+
+    <main>
+        <!-- Map Section -->
+        <section class="map-section">
+            <div id="map"></div>
+            <div class="map-overlay">
+                <div class="location-info">
+                    <span class="location-icon">📍</span>
+                    <span class="location-text" id="locationText">Getting your location...</span>
+                </div>
+                <div class="search-controls">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search clinics...">
+                    <button class="search-btn" id="searchBtn">Search</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clinic List Section -->
+        <section class="clinic-list-section">
+            <div class="clinic-list-header">
+                <h3>🏥 Nearby Clinics</h3>
+                <div class="clinic-count" id="clinicCount">Finding clinics...</div>
+            </div>
+            <div class="clinic-list" id="clinicList">
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Locating nearby healthcare facilities...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Check authentication
+        (function checkAuth() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+        })();
+
+        // Global variables
+        let map;
+        let userMarker;
+        let clinicMarkers = [];
+        let clinics = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMap();
+            getUserLocation();
+        });
+
+        // Initialize map
+        function initializeMap() {
+            map = L.map('map').setView([40.7128, -74.0060], 13);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 19
+            }).addTo(map);
+        }
+
+        // Get user location
+        function getUserLocation() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            if (currentUser && currentUser.coordinates) {
+                // Use stored coordinates from login
+                const lat = currentUser.coordinates.lat;
+                const lng = currentUser.coordinates.lng;
+                
+                // Update location text
+                document.getElementById('locationText').textContent = 
+                    `Using your saved location: ${currentUser.location}`;
+                
+                // Add user marker
+                addUserMarker(lat, lng);
+                
+                // Find nearby clinics
+                findNearbyClinics(lat, lng);
+            } else if (navigator.geolocation) {
+                // Fallback to browser geolocation
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+                        
+                        // Update location text
+                        document.getElementById('locationText').textContent = 
+                            `Lat: ${lat.toFixed(4)}, Lng: ${lng.toFixed(4)}`;
+                        
+                        // Add user marker
+                        addUserMarker(lat, lng);
+                        
+                        // Find nearby clinics
+                        findNearbyClinics(lat, lng);
+                    },
+                    (error) => {
+                        document.getElementById('locationText').textContent = 
+                            'Location access denied. Using default location.';
+                        document.getElementById('clinicCount').textContent = 
+                            'Enable location for accurate results.';
+                        
+                        // Use default location (New York)
+                        findNearbyClinics(40.7128, -74.0060);
+                    }
+                );
+            } else {
+                document.getElementById('locationText').textContent = 
+                    'Geolocation not supported. Using default location.';
+                findNearbyClinics(40.7128, -74.0060);
+            }
+        }
+
+        // Add user marker
+        function addUserMarker(lat, lng) {
+            if (userMarker) {
+                map.removeLayer(userMarker);
+            }
+
+            userMarker = L.marker([lat, lng], {
+                icon: L.divIcon({
+                    html: '<div style="background: var(--primary); color: white; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-weight: bold;">👤</div>',
+                    iconSize: [30, 30],
+                    className: 'user-marker'
+                })
+            }).addTo(map);
+
+            map.setView([lat, lng], 13);
+        }
+
+        // Find nearby clinics
+        function findNearbyClinics(userLat, userLng) {
+            // Mock clinic data (in real app, this would come from an API)
+            clinics = [
+                {
+                    name: "City General Hospital",
+                    type: "Hospital",
+                    address: "123 Main Street, New York, NY 10001",
+                    phone: "(555) 123-4567",
+                    distance: calculateDistance(userLat, userLng, 40.7589, -73.9851),
+                    lat: 40.7589,
+                    lng: -73.9851,
+                    hours: {
+                        monday: "00:00 - 23:59",
+                        tuesday: "00:00 - 23:59",
+                        wednesday: "00:00 - 23:59",
+                        thursday: "00:00 - 23:59",
+                        friday: "00:00 - 23:59",
+                        saturday: "00:00 - 23:59",
+                        sunday: "00:00 - 23:59"
+                    },
+                    emergency: true,
+                    openNow: true
+                },
+                {
+                    name: "Women's Health Center",
+                    type: "Specialty Clinic",
+                    address: "456 Oak Avenue, New York, NY 10002",
+                    phone: "(555) 987-6543",
+                    distance: calculateDistance(userLat, userLng, 40.7489, -73.9680),
+                    lat: 40.7489,
+                    lng: -73.9680,
+                    hours: {
+                        monday: "08:00 - 18:00",
+                        tuesday: "08:00 - 18:00",
+                        wednesday: "08:00 - 18:00",
+                        thursday: "08:00 - 18:00",
+                        friday: "08:00 - 18:00",
+                        saturday: "09:00 - 14:00",
+                        sunday: "Closed"
+                    },
+                    emergency: false,
+                    openNow: true
+                },
+                {
+                    name: "Community Medical Clinic",
+                    type: "Primary Care",
+                    address: "789 Elm Street, New York, NY 10003",
+                    phone: "(555) 456-7890",
+                    distance: calculateDistance(userLat, userLng, 40.7289, -74.0764),
+                    lat: 40.7289,
+                    lng: -74.0764,
+                    hours: {
+                        monday: "07:00 - 19:00",
+                        tuesday: "07:00 - 19:00",
+                        wednesday: "07:00 - 19:00",
+                        thursday: "07:00 - 19:00",
+                        friday: "07:00 - 19:00",
+                        saturday: "08:00 - 16:00",
+                        sunday: "08:00 - 16:00"
+                    },
+                    emergency: false,
+                    openNow: false
+                },
+                {
+                    name: "Pediatric & Maternity Center",
+                    type: "Maternity Clinic",
+                    address: "321 Pine Street, New York, NY 10004",
+                    phone: "(555) 234-5678",
+                    distance: calculateDistance(userLat, userLng, 40.7628, -73.9940),
+                    lat: 40.7628,
+                    lng: -73.9940,
+                    hours: {
+                        monday: "08:00 - 20:00",
+                        tuesday: "08:00 - 20:00",
+                        wednesday: "08:00 - 20:00",
+                        thursday: "08:00 - 20:00",
+                        friday: "08:00 - 20:00",
+                        saturday: "09:00 - 17:00",
+                        sunday: "10:00 - 16:00"
+                    },
+                    emergency: true,
+                    openNow: true
+                },
+                {
+                    name: "Urgent Care Center",
+                    type: "Urgent Care",
+                    address: "654 Maple Drive, New York, NY 10005",
+                    phone: "(555) 345-6789",
+                    distance: calculateDistance(userLat, userLng, 40.7128, -74.0060),
+                    lat: 40.7128,
+                    lng: -74.0060,
+                    hours: {
+                        monday: "00:00 - 23:59",
+                        tuesday: "00:00 - 23:59",
+                        wednesday: "00:00 - 23:59",
+                        thursday: "00:00 - 23:59",
+                        friday: "00:00 - 23:59",
+                        saturday: "00:00 - 23:59",
+                        sunday: "00:00 - 23:59"
+                    },
+                    emergency: true,
+                    openNow: true
+                }
+            ];
+
+            // Sort by distance
+            clinics.sort((a, b) => a.distance - b.distance);
+
+            // Display clinics
+            displayClinics();
+            addClinicMarkers();
+        }
+
+        // Calculate distance between two points
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371; // Radius of the earth in km
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = 
+                Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon/2) * Math.sin(dLon/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            const distance = R * c;
+            return distance;
+        }
+
+        // Display clinics
+        function displayClinics() {
+            const clinicList = document.getElementById('clinicList');
+            const clinicCount = document.getElementById('clinicCount');
+            
+            clinicCount.textContent = `${clinics.length} clinics found`;
+
+            let html = '';
+            clinics.forEach((clinic, index) => {
+                const statusClass = clinic.openNow ? 'status-open' : 'status-closed';
+                const statusText = clinic.openNow ? 'Open Now' : 'Closed';
+                const emergencyClass = clinic.emergency ? 'status-emergency' : '';
+                
+                html += `
+                    <div class="clinic-item" onclick="focusOnClinic(${index})">
+                        <div class="distance-badge">${clinic.distance.toFixed(1)} km away</div>
+                        
+                        <div class="clinic-header">
+                            <div>
+                                <div class="clinic-name">${clinic.name}</div>
+                                <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.5rem;">${clinic.type}</div>
+                            </div>
+                            <div class="clinic-status ${statusClass} ${emergencyClass}">${statusText}</div>
+                        </div>
+                        
+                        <div class="clinic-details">
+                            <div class="clinic-detail">
+                                <span class="detail-icon">📍</span>
+                                <span>${clinic.address}</span>
+                            </div>
+                            <div class="clinic-detail">
+                                <span class="detail-icon">📞</span>
+                                <span>${clinic.phone}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="clinic-hours">
+                            <div class="hours-row">
+                                <span class="hours-day">Today</span>
+                                <span class="hours-time">${getTodayHours(clinic.hours)}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="clinic-actions">
+                            <a href="tel:${clinic.phone}" class="action-btn call-btn">📞 Call</a>
+                            <button class="action-btn directions-btn" onclick="getDirections(${clinic.lat}, ${clinic.lng}, '${clinic.name}')">🗺️ Directions</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            clinicList.innerHTML = html;
+        }
+
+        // Get today's hours
+        function getTodayHours(hours) {
+            const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+            const today = days[new Date().getDay()];
+            return hours[today] || 'Hours not available';
+        }
+
+        // Add clinic markers to map
+        function addClinicMarkers() {
+            // Clear existing markers
+            clinicMarkers.forEach(marker => map.removeLayer(marker));
+            clinicMarkers = [];
+
+            clinics.forEach((clinic, index) => {
+                const markerColor = clinic.emergency ? '#FF9800' : '#2196F3';
+                const iconHtml = clinic.emergency ? 
+                    '<div style="background: #FF9800; color: white; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-weight: bold;">🏥</div>' :
+                    `<div style="background: #2196F3; color: white; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-weight: bold;">${index + 1}</div>`;
+
+                const marker = L.marker([clinic.lat, clinic.lng], {
+                    icon: L.divIcon({
+                        html: iconHtml,
+                        iconSize: [30, 30],
+                        className: 'clinic-marker'
+                    })
+                }).addTo(map);
+
+                marker.bindPopup(`
+                    <div style="padding: 10px;">
+                        <strong>${clinic.name}</strong><br>
+                        ${clinic.type}<br>
+                        ${clinic.address}<br>
+                        📞 ${clinic.phone}<br>
+                        📍 ${clinic.distance.toFixed(1)} km away<br>
+                        ${clinic.openNow ? '<span style="color: green;">✓ Open Now</span>' : '<span style="color: red;">✗ Closed</span>'}
+                        ${clinic.emergency ? '<br><span style="color: orange;">⚠️ Emergency Services</span>' : ''}
+                    </div>
+                `);
+
+                clinicMarkers.push(marker);
+            });
+        }
+
+        // Focus on specific clinic
+        function focusOnClinic(index) {
+            const clinic = clinics[index];
+            map.setView([clinic.lat, clinic.lng], 15);
+            
+            // Open popup
+            clinicMarkers[index].openPopup();
+        }
+
+        // Get directions
+        function getDirections(lat, lng, name) {
+            const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&destination_place_id=${encodeURIComponent(name)}`;
+            window.open(url, '_blank');
+        }
+
+        // Search functionality
+        document.getElementById('searchBtn').addEventListener('click', function() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (!searchTerm) {
+                displayClinics();
+                return;
+            }
+
+            const filteredClinics = clinics.filter(clinic => 
+                clinic.name.toLowerCase().includes(searchTerm) ||
+                clinic.type.toLowerCase().includes(searchTerm) ||
+                clinic.address.toLowerCase().includes(searchTerm)
+            );
+
+            // Display filtered results
+            const clinicList = document.getElementById('clinicList');
+            const clinicCount = document.getElementById('clinicCount');
+            
+            if (filteredClinics.length === 0) {
+                clinicCount.textContent = 'No clinics found';
+                clinicList.innerHTML = '<p style="text-align: center; padding: 2rem; color: #999;">No clinics match your search.</p>';
+                return;
+            }
+
+            clinicCount.textContent = `${filteredClinics.length} clinics found`;
+            
+            // Temporarily replace clinics array for display
+            const tempClinics = clinics;
+            clinics = filteredClinics;
+            displayClinics();
+            addClinicMarkers();
+            clinics = tempClinics;
+        });
+
+        // Handle Enter key in search
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('searchBtn').click();
+            }
+        });
+    </script>
+</body>
+</html>
